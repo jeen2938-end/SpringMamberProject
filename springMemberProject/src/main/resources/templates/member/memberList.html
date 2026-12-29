@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>회원 목록</title>
+</head>
+
+<body>
+
+    <h2> 회원 목록 </h2>
+    <a th:href="@{/member/openMemberInsert.do}" class="btn"> 회원 등록 </a>
+    <table class="info-table"> <!-- 회원 정보를 표 형태로 출력 -->
+        <thead>
+            <tr>
+                <th>회원 아이디(id)</th>
+                <th>주소(addr)</th>
+                <th>전화번호(tel)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="member : ${memberList}">
+                <!-- 회원 아이디를 클릭하면 해당 회원의 상세 조회 화면으로 이동 -->
+				<td>
+				    <a th:href="@{/member/memberDetail.do(id=${member.id})}"
+				       th:text="${member.id}">hong123</a>
+				</td>
+                <td th:text="${member.addr}">서울</td>
+                <td th:text="${member.tel}">010-1234-5678</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(memberList)}"> <!-- 회원이 없으면 출력 -->
+                <td colspan="3">등록된 회원이 존재하지 않습니다.</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+    <!-- 회원 상세 조회 링크와 등록 버튼은 해당 기능 구현 후 추가 -->
+
+</body>
+
+</html>

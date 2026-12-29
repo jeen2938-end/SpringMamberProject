@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper 
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- MemberMapper 인터페이스와 연결 -->
+<mapper namespace="org.cloud.member.mapper.MemberMapper">
+
+   <!-- SQL 쿼리 작성 -->
+   <!-- 조회 -->
+   <select id="selectMemberList" resultType="MemberDto">
+        <![CDATA[
+            SELECT * FROM member
+        ]]>
+   </select>
+    
+   <!-- 상세 조회 -->
+   	<select  id="selectMemberDetail" resultType="MemberDto" parameterType="string">
+		<![CDATA[
+	         SELECT * FROM member
+	         WHERE id = #{id}
+        ]]>
+	</select>
+	
+	<!-- 등록 -->
+   	<insert  id="insertMember" parameterType="MemberDto">
+		<![CDATA[
+	         INSERT INTO member(id, pwd, addr, tel) 
+	         VALUES(#{id}, #{pwd}, #{addr}, #{tel})
+        ]]>
+	</insert>
+	
+	<!-- 수정 -->
+	<update id="updateMember" parameterType="MemberDto">
+		<![CDATA[
+	         UPDATE member 
+	         SET id = #{id}, pwd = #{pwd}, addr = #{addr}, tel = #{tel}
+	         WHERE id = #{id}
+        ]]>
+	</update>
+	
+	<!-- 삭제 -->
+	<delete id="deleteMember" parameterType="String">
+		<![CDATA[
+	        DELETE FROM member
+	        WHERE id = #{id}
+        ]]>
+	</delete>
+
+</mapper>
