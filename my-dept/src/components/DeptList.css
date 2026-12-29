@@ -1,0 +1,79 @@
+/* 부서 목록 전체 영역 */
+.dept-container {
+  max-width: 900px; /* 최대 넓이 */
+  margin: 40px auto; /* 외부 여백 */
+  padding: 30px; /* 내부 여백 */
+  background-color: #ffffff; /* 배경색 */
+  border-radius: 12px; /* 모서리를 둥글게 */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* 그림자 효과 */
+}
+
+/* 부서 목록 제목 */
+.dept-container h2 {
+  text-align: center; /* 문자 정렬 */
+  margin-bottom: 30px; /* 하단 여백 */
+  font-size: 26px; /* 글자 크기 */
+  color: #1e293b; /* 글자 색상 */
+}
+
+/* 부서 목록 테이블 */
+.dept-container table {
+  width: 100%;
+  border-collapse: collapse; /* 표에 인접한 셀의 테두리 병합 */
+  margin-bottom: 20px; /* 테이블 아래 여백 */
+}
+
+/* 테이블 제목과 데이터 칸 */
+.dept-container th,
+.dept-container td {
+  border: 1px solid #e2e8f0;
+  padding: 14px;
+  text-align: center;
+  font-size: 15px; /* 글자 크기 */
+}
+
+/* 테이블 제목 행 */
+.dept-container th {
+  background-color: #f1f5f9; /* 뒷배경 색 */
+  color: #334155; /* 글자 색상 */
+  font-weight: 600; /* 글자 굵기 */
+}
+
+/* 테이블 데이터 행 */
+.dept-container tbody tr {
+  transition: background-color 0.2s ease; /* 배경색 변경 효과 */
+}
+
+/* 테이블 행에 마우스를 올렸을 때 */
+.dept-container tbody tr:hover {
+  background-color: #f8fafc; /* 행 배경색 */
+}
+
+/* 부서 이름 링크 */
+.dept-container a {
+  color: #2563eb; /* 색상 선택*/
+  text-decoration: none; /* 텍스트 장식 제거*/
+  font-weight: 500; /* 글자 굵기 */
+}
+
+/* 링크에 마우스를 올렸을 때 */
+.dept-container a:hover {
+  text-decoration: underline;
+}
+
+/* 부서 등록 링크를 버튼처럼 표시 */
+/* 부서 목록 화면의 테이블 바로 뒤에 있는 링크에만 적용 */
+.dept-container table + a {
+  display: inline-block; /* 크기와 여백 적용 */
+  padding: 10px 18px; /* 버튼 내부 여백 */
+  background-color: #2563eb; /* 버튼 배경색 */
+  color: #ffffff; /* 글자 색상 */
+  border-radius: 6px; /* 모서리 둥글게 */
+  transition: background-color 0.2s ease; /* 색상 변경 효과 */
+}
+
+/* 부서 등록 링크에 마우스를 올렸을 때 */
+.dept-container table + a:hover {
+  background-color: #1d4ed8; /* 버튼 배경색 변경 */
+  text-decoration: none; /* 밑줄 제거 */
+}
